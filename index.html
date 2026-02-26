@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>색소폰나라 — 대한민국 색소폰 커뮤니티</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #141414;
+    --surface2: #1c1c1c;
+    --border: #2a2a2a;
+    --gold: #c8a96e;
+    --gold-light: #e8c98e;
+    --gold-dim: rgba(200,169,110,0.15);
+    --text: #e8e2d4;
+    --text-muted: #7a7065;
+    --text-dim: #4a4540;
+    --red: #c0392b;
+    --accent: #8b5e3c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Serif KR', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 48px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--gold);
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .logo-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  nav a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  nav a:hover { color: var(--gold); }
+  nav a:hover::after { transform: scaleX(1); }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-login {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+
+  .btn-login:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .btn-join {
+    font-size: 12px;
+    color: var(--bg);
+    text-decoration: none;
+    padding: 6px 16px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+
+  .btn-join:hover { background: var(--gold-light); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 80px 120px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 360px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .stat-item {}
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,169,110,0.06) 0%, transparent 60%);
+    z-index: 1;
+  }
+
+  /* Saxophone silhouette via CSS */
+  .sax-graphic {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    height: 560px;
+    opacity: 0.06;
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  .sax-body {
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 70%;
+    border: 3px solid var(--gold);
+    border-radius: 40px 40px 60px 60px;
+  }
+
+  .sax-bell {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-80%);
+    width: 160px;
+    height: 100px;
+    border: 3px solid var(--gold);
+    border-radius: 0 0 80px 0;
+    border-top: none;
+  }
+
+  .sax-neck {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) rotate(-30deg);
+    width: 20px;
+    height: 120px;
+    border: 3px solid var(--gold);
+    border-radius: 10px;
+    transform-origin: bottom center;
+  }
+
+  /* decorative circle */
+  .hero-circle {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.08);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin 40s linear infinite;
+  }
+
+  .hero-circle::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.12);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-circle::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.06) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  .main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 48px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--text);
+  }
+
+  .section-more {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+  }
+
+  .section-more:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ─── GRID LAYOUT ─── */
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 48px;
+    margin-bottom: 80px;
+  }
+
+  /* ─── FEED TABS ─── */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .tab {
+    padding: 10px 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    user-select: none;
+  }
+
+  .tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .tab:hover:not(.active) { color: var(--text); }
+
+  /* ─── POST ITEMS ─── */
+  .post-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .post-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+
+  .post-item:hover .post-title { color: var(--gold); }
+
+  .post-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    min-width: 100px;
+    background: var(--surface2);
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-align: center;
+  }
+
+  .post-badge.hot { color: var(--gold); background: var(--gold-dim); }
+
+  .post-title {
+    font-size: 14px;
+    color: var(--text);
+    transition: color 0.2s;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.5;
+  }
+
+  .post-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .sidebar-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+  }
+
+  .sidebar-card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Login card */
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .login-input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 13px;
+    font-family: 'Noto Serif KR', serif;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .login-input:focus { border-color: var(--gold); }
+  .login-input::placeholder { color: var(--text-dim); }
+
+  .login-btn {
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    padding: 11px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .login-btn:hover { background: var(--gold-light); }
+
+  .login-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+
+  .login-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+
+  .login-links a:hover { color: var(--gold); }
+
+  /* Notice card */
+  .notice-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .notice-item:hover { color: var(--text); }
+  .notice-item:last-child { border-bottom: none; }
+
+  /* ─── NAV MENU SECTIONS ─── */
+  .nav-sections {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 80px;
+  }
+
+  .nav-section {
+    background: var(--surface);
+    padding: 32px 24px;
+  }
+
+  .nav-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-section ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nav-section ul li a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-section ul li a::before {
+    content: '—';
+    color: var(--text-dim);
+    font-size: 10px;
+  }
+
+  .nav-section ul li a:hover { color: var(--gold); }
+
+  /* ─── MARKET SECTION ─── */
+  .market-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 80px;
+  }
+
+  .market-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .market-card:hover { border-color: var(--gold); }
+
+  .market-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    background: var(--surface2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .market-img-placeholder {
+    width: 100%;
+    height: 180px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    font-size: 32px;
+  }
+
+  .market-info {
+    padding: 16px;
+  }
+
+  .market-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .market-title {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ─── PERFORMANCE SECTION ─── */
+  .perf-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-bottom: 80px;
+  }
+
+  .perf-item {
+    background: var(--surface);
+    padding: 20px 24px;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .perf-item:hover { background: var(--surface2); }
+
+  .perf-genre {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .perf-title {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 48px;
+  }
+
+  .footer-brand .logo-text {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .footer-brand p {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+
+  .footer-col h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── ONLINE BADGE ─── */
+  .online-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .online-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4caf50;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.05); }
+  }
+
+  @keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    background: var(--surface);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 80px;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .marquee-item::before {
+    content: '♪';
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .nav-sections { grid-template-columns: repeat(2, 1fr); }
+    .market-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { grid-template-columns: 1fr; }
+    header { padding: 0 24px; }
+    .main { padding: 60px 24px; }
+    nav { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .hero-left { padding: 72px 24px 80px; }
+    .nav-sections { grid-template-columns: 1fr; }
+    .market-grid { grid-template-columns: 1fr; }
+    .perf-list { grid-template-columns: 1fr; }
+    footer { padding: 32px 24px; }
+    .footer-bottom { flex-direction: column; gap: 8px; padding: 16px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-icon">♪</div>
+    <div>
+      <div class="logo-text">색소폰나라</div>
+      <div class="logo-sub">Saxophone Community</div>
+    </div>
+  </a>
+
+  <nav>
+    <a href="#">커뮤니티</a>
+    <a href="#">포럼</a>
+    <a href="#">감상실</a>
+    <a href="#">장터</a>
+    <a href="#">합주단</a>
+    <a href="#">자료실</a>
+  </nav>
+
+  <div class="header-actions">
+    <div class="online-badge">
+      <div class="online-dot"></div>
+      <span>266명 접속중</span>
+    </div>
+    <a href="#" class="btn-login">로그인</a>
+    <a href="#" class="btn-join">회원가입</a>
+  </div>
+</header>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Since 2012 · 대한민국 대표 색소폰 커뮤니티</div>
+    <h1 class="hero-title">
+      음악으로<br>
+      이어지는<br>
+      <em>우리들의 이야기</em>
+    </h1>
+    <p class="hero-desc">
+      색소폰을 사랑하는 모든 이들을 위한 공간.<br>
+      배우고, 나누고, 연주하고, 함께 성장합니다.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">27만+</div>
+        <div class="stat-label">회원</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">15년</div>
+        <div class="stat-label">운영 역사</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">266</div>
+        <div class="stat-label">현재 접속</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-circle"></div>
+    <div class="sax-graphic">
+      <div class="sax-body"></div>
+      <div class="sax-bell"></div>
+      <div class="sax-neck"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">자유게시판</span>
+    <span class="marquee-item">프로연주방</span>
+    <span class="marquee-item">회원중고장터</span>
+    <span class="marquee-item">색소폰배우기</span>
+    <span class="marquee-item">악보자료실</span>
+    <span class="marquee-item">합주단</span>
+    <span class="marquee-item">포토갤러리</span>
+    <span class="marquee-item">공동구매</span>
+    <span class="marquee-item">뮤지션특강</span>
+    <span class="marquee-item">자유게시판</span>
+    <span class="marquee-item">프로연주방</span>
+    <span class="marquee-item">회원중고장터</span>
+    <span class="marquee-item">색소폰배우기</span>
+    <span class="marquee-item">악보자료실</span>
+    <span class="marquee-item">합주단</span>
+    <span class="marquee-item">포토갤러리</span>
+    <span class="marquee-item">공동구매</span>
+    <span class="marquee-item">뮤지션특강</span>
+  </div>
+</div>
+
+<!-- ─── MAIN CONTENT ─── -->
+<main class="main">
+
+  <!-- CONTENT GRID: FEED + SIDEBAR -->
+  <div class="content-grid">
+    <div>
+      <!-- TABS -->
+      <div class="tabs" id="mainTabs">
+        <div class="tab active" data-tab="latest">최신글</div>
+        <div class="tab" data-tab="hot">핫이슈</div>
+        <div class="tab" data-tab="popular">인기글</div>
+      </div>
+
+      <div class="post-list" id="postList">
+        <a class="post-item" href="#">
+          <span class="post-badge">회원중고장터</span>
+          <span class="post-title">테너용 프로택 악기형 케이스 팝니다</span>
+        </a>
+        <a class="post-item" href="#">
+          <span class="post-badge">회원중고장터</span>
+          <span class="post-title">프랑스 브랑셔 E 27 테너메탈입니다</span>
+        </a>
+        <a class="post-item" href="#">
+          <span class="post-badge">회원음향장터</span>
+          <span class="post-title">엘프 반주기 5 USB키락 1032곡 팝니다</span>
+          <span class="post-count">[1]</span>
+        </a>
+        <a class="post-item" href="#">
+          <span class="post-badge">자유게시판</span>
+          <span class="post-title">요즘 MZ 신입</span>
+          <span class="post-count">[1]</span>
+        </a>
+        <a class="post-item" href="#">
+          <span class="post-badge">회원중고장터</span>
+          <span class="post-title">살바토레 알토 ★신품급★</span>
+        </a>
+        <a class="post-item" href="#">
+          <span class="post-badge">질문과답변</span>
+          <span class="post-title">비밀번호 변경 관련 문의드립니다</span>
+          <span class="post-count">[1]</span>
+        </a>
+        <a class="post-item" href="#">
+          <span class="post-badge">회원중고장터</span>
+          <span class="post-title">셀마 솔리스트 E호 (민트급)</span>
+        </a>
+        <a class="post-item" href="#">
+          <span class="post-badge">자유게시판</span>
+          <span class="post-title">★ 버스킹 분위기를 띄우는 신나는 가요</span>
+          <span class="post-count">[24]</span>
+        </a>
+        <a class="post-item" href="#">
+          <span class="post-badge">회원음향장터</span>
+          <span class="post-title">BOSE LT MB24 WR 우퍼 800W 판매합니다</span>
+        </a>
+        <a class="post-item" href="#">
+          <span class="post-badge">회원중고장터</span>
+          <span class="post-title">로랜드 SC-88ST 음원 모듈</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <!-- Login -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">회원 로그인</div>
+        <div class="login-form">
+          <input class="login-input" type="text" placeholder="아이디">
+          <input class="login-input" type="password" placeholder="비밀번호">
+          <button class="login-btn">로그인 →</button>
+        </div>
+        <div class="login-links">
+          <a href="#">회원가입</a>
+          <a href="#">아이디/비밀번호 찾기</a>
+        </div>
+      </div>
+
+      <!-- Notice -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">공지사항</div>
+        <div class="notice-item">★★★ 메일 인증 발송 안내 [363]</div>
+        <div class="notice-item">2018 색소폰나라 독도원정대 [67]</div>
+        <div class="notice-item">사기 100% 방지! 판매자활동… [37]</div>
+        <div class="notice-item">♫ 야마하와 함께하는 색소… [37]</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV SECTIONS -->
+  <div class="section-header">
+    <h2 class="section-title">전체 메뉴</h2>
+  </div>
+  <div class="nav-sections">
+    <div class="nav-section">
+      <div class="nav-section-title">커뮤니티</div>
+      <ul>
+        <li><a href="#">자유게시판</a></li>
+        <li><a href="#">질문과답변</a></li>
+        <li><a href="#">토론방</a></li>
+        <li><a href="#">포토갤러리</a></li>
+        <li><a href="#">생활포럼</a></li>
+        <li><a href="#">자주 묻는 질문</a></li>
+      </ul>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">포럼 · 동호회</div>
+      <ul>
+        <li><a href="#">색소폰배우기</a></li>
+        <li><a href="#">색소폰사용기</a></li>
+        <li><a href="#">레코딩강좌</a></li>
+        <li><a href="#">뮤지션탐방</a></li>
+        <li><a href="#">초보들의 수다</a></li>
+        <li><a href="#">지역동호회등록</a></li>
+      </ul>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">감상실 · 자료</div>
+      <ul>
+        <li><a href="#">명예의전당</a></li>
+        <li><a href="#">프로연주방</a></li>
+        <li><a href="#">회원연주방</a></li>
+        <li><a href="#">악보신청</a></li>
+        <li><a href="#">반주신청</a></li>
+        <li><a href="#">악기동사무소</a></li>
+      </ul>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">장터 · 이벤트</div>
+      <ul>
+        <li><a href="#">회원중고장터</a></li>
+        <li><a href="#">전문신품장터</a></li>
+        <li><a href="#">공연/행사</a></li>
+        <li><a href="#">공동구매</a></li>
+        <li><a href="#">레슨구인/구직</a></li>
+        <li><a href="#">합주단</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MARKET SECTION -->
+  <div class="section-header">
+    <h2 class="section-title">장터 최신글</h2>
+    <a href="#" class="section-more">더보기 →</a>
+  </div>
+  <div class="market-grid">
+    <a class="market-card" href="#">
+      <div class="market-img-placeholder">🎷</div>
+      <div class="market-info">
+        <div class="market-tag">전문신품장터</div>
+        <div class="market-title">정품 프로급 알토 색소폰 신제품</div>
+      </div>
+    </a>
+    <a class="market-card" href="#">
+      <div class="market-img-placeholder">🎵</div>
+      <div class="market-info">
+        <div class="market-tag">전문신품장터</div>
+        <div class="market-title">리얼마스터2 가격 인상 예정 — 구매 서두르세요</div>
+      </div>
+    </a>
+    <a class="market-card" href="#">
+      <div class="market-img-placeholder">📦</div>
+      <div class="market-info">
+        <div class="market-tag">회원중고장터</div>
+        <div class="market-title">클라리넷 야마하 YCL-33 모델 판매합니다</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- PERFORMANCE SECTION -->
+  <div class="section-header">
+    <h2 class="section-title">프로연주방</h2>
+    <a href="#" class="section-more">더보기 →</a>
+  </div>
+  <div class="perf-list">
+    <a class="perf-item" href="#">
+      <div class="perf-genre">가요</div>
+      <div class="perf-title">천년바위 .훨훨헐.</div>
+    </a>
+    <a class="perf-item" href="#">
+      <div class="perf-genre">가요</div>
+      <div class="perf-title">가까이하기에 너무먼 당신</div>
+    </a>
+    <a class="perf-item" href="#">
+      <div class="perf-genre">재즈</div>
+      <div class="perf-title">There Is No Greater Love — Jinhyun</div>
+    </a>
+    <a class="perf-item" href="#">
+      <div class="perf-genre">가요</div>
+      <div class="perf-title">나가수버젼 그 겨울에</div>
+    </a>
+    <a class="perf-item" href="#">
+      <div class="perf-genre">팝송</div>
+      <div class="perf-title">Blue Eyes Crying in the Rain</div>
+    </a>
+    <a class="perf-item" href="#">
+      <div class="perf-genre">가요</div>
+      <div class="perf-title">군산항아 [테너]</div>
+    </a>
+  </div>
+
+</main>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-brand">
+    <span class="logo-text">색소폰나라</span>
+    <p>
+      상호: 색소폰나라 | 대표자: 이은형<br>
+      서울특별시 강동구 고덕로 210<br>
+      E-mail: saxophonenara@hanmail.net<br>
+      사업자등록번호: 126-24-10499
+    </p>
+  </div>
+  <div class="footer-col">
+    <h4>커뮤니티</h4>
+    <ul>
+      <li><a href="#">자유게시판</a></li>
+      <li><a href="#">질문과답변</a></li>
+      <li><a href="#">포토갤러리</a></li>
+      <li><a href="#">동호회</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>사이트 정보</h4>
+    <ul>
+      <li><a href="#">사이트 소개</a></li>
+      <li><a href="#">이용약관</a></li>
+      <li><a href="#">개인정보취급방침</a></li>
+      <li><a href="#">광고/후원 문의</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p>Copyright ⓒ 2012–2026 SAXOPHONENARA. All Rights Reserved.</p>
+  <p>통신판매업신고: 제2014-서울강동-1685호</p>
+</div>
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab');
+  const posts = {
+    latest: [
+      { badge: '회원중고장터', title: '테너용 프로택 악기형 케이스 팝니다', count: '' },
+      { badge: '회원중고장터', title: '프랑스 브랑셔 E 27 테너메탈입니다', count: '' },
+      { badge: '회원음향장터', title: '엘프 반주기 5 USB키락 1032곡 팝니다', count: '[1]' },
+      { badge: '자유게시판', title: '요즘 MZ 신입', count: '[1]' },
+      { badge: '회원중고장터', title: '살바토레 알토 ★신품급★', count: '' },
+      { badge: '질문과답변', title: '비밀번호 변경 관련 문의', count: '[1]' },
+      { badge: '회원중고장터', title: '셀마 솔리스트 E호 (민트급)', count: '' },
+      { badge: '자유게시판', title: '★ 버스킹 분위기를 띄우는 신나는 가요', count: '[24]' },
+    ],
+    hot: [
+      { badge: '자유게시판', title: '귀쫀쿠', count: '[41]', hot: true },
+      { badge: '자유게시판', title: '쉽게 접근하기 어려운(조폭)처자들', count: '[39]', hot: true },
+      { badge: '자유게시판', title: '배드신 후 뽀얀 속살 노출된 사진 ㄷㄷ', count: '[38]', hot: true },
+      { badge: '자유게시판', title: '남회장님 며느리 일상 브이로그 공개', count: '[36]', hot: true },
+      { badge: '자유게시판', title: '가출 강아지 찾는 포스터', count: '[34]', hot: true },
+      { badge: '자유게시판', title: '애는 착혀', count: '[34]', hot: true },
+      { badge: '자유게시판', title: '아내한테 해볼 것', count: '[33]', hot: true },
+      { badge: '자유게시판', title: '가격이 비싸다구 잘 안팔리는 중고품', count: '[32]', hot: true },
+    ],
+    popular: [
+      { badge: '자유게시판', title: '귀쫀쿠', count: '[41]', hot: true },
+      { badge: '자유게시판', title: '배드신 후 뽀얀 속살 노출된 사진', count: '[38]', hot: true },
+      { badge: '자유게시판', title: '★ 버스킹 분위기를 띄우는 신나는 가요', count: '[24]', hot: true },
+      { badge: '자유게시판', title: '광장시장에서 외국인 바가지 걱정 안 해도 되는 이유', count: '[28]', hot: true },
+      { badge: '자유게시판', title: '뜨거운 음식을 먹으면 회춘할 수 있다', count: '[28]', hot: true },
+      { badge: '자유게시판', title: '주성치식 영화같은 대륙의 일상', count: '[31]', hot: true },
+    ],
+  };
+
+  function renderPosts(type) {
+    const list = document.getElementById('postList');
+    list.innerHTML = posts[type].map(p => `
+      <a class="post-item" href="#">
+        <span class="post-badge${p.hot ? ' hot' : ''}">${p.badge}</span>
+        <span class="post-title">${p.title}</span>
+        ${p.count ? `<span class="post-count">${p.count}</span>` : ''}
+      </a>
+    `).join('');
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderPosts(tab.dataset.tab);
+    });
+  });
+
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.nav-section, .market-card, .perf-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
